@@ -1,56 +1,66 @@
-# LidLoop — Live Wallpaper for macOS
+# LidLoop
 
-**LidLoop 1.1** is a small, native Swift menu-bar app for playing a local video as an animated desktop wallpaper on macOS. This repository contains the source recovered from the original LidLoop installer archive.
+**Local video wallpapers for macOS.** A small native Swift menu-bar application that turns an MP4 or MOV into an animated desktop background, without a cloud service or third-party runtime dependencies.
 
-## Features
+[![macOS build](https://github.com/VaibhavDureja/LidLoop/actions/workflows/macos-build.yml/badge.svg)](https://github.com/VaibhavDureja/LidLoop/actions/workflows/macos-build.yml)
 
-- Uses Apple's AppKit and AVFoundation; no third-party dependencies
-- Plays a local MP4 or MOV behind desktop icons
-- Loops playback across connected displays
-- Menu-bar controls for choosing, pausing, resuming and removing a wallpaper
-- Remembers the selected video and paused state
-- Pauses during sleep/display sleep and attempts to restore playback after wake
+## Why LidLoop?
 
-**Audio is muted in this version.** The source explicitly sets `player.isMuted = true`. Sound support is not implemented.
+LidLoop explores a lightweight, privacy-conscious approach to desktop customisation using Apple's native frameworks. This repository contains the original application source recovered from the LidLoop 1.1 installer archive. It is an early-stage project; adoption metrics and broad hardware compatibility have not been established.
 
-## Build and run on a Mac
+## Implemented in the source
 
-**Requirements:** macOS 13 or later, plus Xcode or Apple Command Line Tools with `swiftc`. Mac compatibility and sleep/wake behaviour have not been independently tested for every macOS release.
+- Local MP4/MOV playback using AppKit and AVFoundation
+- Looping video behind desktop icons on connected displays
+- Menu-bar controls to choose, pause, resume or remove a wallpaper
+- Saved video selection and pause state
+- Sleep/display-sleep handling and attempted playback recovery
+- No account, analytics or server-side processing implemented
 
-1. Download this branch and extract it.
-2. Keep `LidLoop.swift`, `Info.plist`, and `Build and Open.command` in the same folder.
-3. Open Terminal and run:
+Audio is currently muted. No video assets are included.
 
-   ```bash
-   cd /path/to/LidLoop_GitHub_Source
-   bash "Build and Open.command"
-   ```
+## Build on a Mac
 
-4. The build script compiles and ad-hoc signs `LidLoop.app` locally, then opens it.
-5. Click the **play-rectangle icon** in the macOS menu bar, select **Choose Video…**, and choose a local MP4/MOV video that QuickTime can open.
+Requirements: macOS 13 or later and Xcode or Apple Command Line Tools.
 
-You can move the generated app to Applications and optionally enable it in macOS Login Items. Keep the selected video at its original location.
+Download the repository using GitHub's **Code → Download ZIP**, extract it, then open Terminal in the extracted folder:
 
-## Technical notes
+```bash
+bash "Build and Open.command"
+```
 
-- Targets macOS 13.0+ using the macOS SDK installed on your Mac.
-- The output is **ad-hoc signed**, not Apple Developer ID signed or notarised.
-- Video selection is stored as a local bookmark in `UserDefaults`, not sent to a server.
-- This repository does not include any copyrighted video assets.
-- Playback uses an `AVQueuePlayer` and `AVPlayerLooper` for each display.
-- The script is not designed to run on Linux or Windows.
+The script compiles, ad-hoc signs and launches LidLoop.app. Choose a video from the play-rectangle icon in the menu bar. To compile without launching:
 
-## Testing status
+```bash
+bash "Build and Open.command" --build-only
+```
 
-The original source archive was decoded and its contents inspected. The build script passes Bash syntax checking and the Info.plist parses as a property list. Actual macOS compilation, desktop playback, and lid-sleep/wake recovery must be tested on a Mac.
+Keep the selected video at its original location. You can move the resulting app to Applications. The app is not Developer ID signed or notarised.
 
-## Version history
+## Verification and limitations
 
-- **1.1:** Recovered native Swift implementation, multi-display looping, sleep/wake handling, and menu-bar controls.
+The [macOS build workflow](https://github.com/VaibhavDureja/LidLoop/actions/workflows/macos-build.yml) is configured to validate the build inputs, compile the app, check its ad-hoc signature and retain a CI ZIP for testing. Consult the Actions tab for actual outcomes. CI artifacts are not tested public releases.
+
+Real-device playback, multiple-display behaviour and sleep/wake recovery still require documented testing. See the [manual test checklist](docs/TESTING.md).
+
+## Project documentation
+
+- [Development roadmap](ROADMAP.md)
+- [Contribution and feedback guide](CONTRIBUTING.md)
+- [Testing checklist](docs/TESTING.md)
+- [Security and privacy](SECURITY.md)
+- [Report a bug or suggest a feature](https://github.com/VaibhavDureja/LidLoop/issues)
+
+## Source and licensing
+
+This repository is public for inspection. An open-source licence has not yet been established; public visibility alone does not grant reuse or redistribution rights.
 
 ## Project structure
 
-- `LidLoop.swift` — the application source
-- `Info.plist` — macOS app metadata
-- `Build and Open.command` — local build/sign/launch script
-- `.gitignore` — excludes generated application and temporary files
+- `LidLoop.swift` — native application source
+- `Info.plist` — app metadata
+- `Build and Open.command` — local build, signing and launch script
+- `.github/workflows/macos-build.yml` — build verification
+- `docs/TESTING.md` — real-device verification plan
+
+Maintainer: [Vaibhav Dureja](https://github.com/VaibhavDureja).
