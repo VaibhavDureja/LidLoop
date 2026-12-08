@@ -6,7 +6,7 @@
 
 ## Why LidLoop?
 
-LidLoop explores a lightweight, privacy-conscious approach to desktop customisation using Apple's native frameworks. This repository contains the original application source recovered from the LidLoop 1.1 installer archive. It is an early-stage project; adoption metrics and broad hardware compatibility have not been established.
+LidLoop explores a lightweight, privacy-conscious approach to desktop customisation using Apple's native frameworks. This repository contains the LidLoop 1.1 application source, originally developed by the maintainer with AI assistance and recovered from the project’s installer archive. It is an early-stage project; adoption metrics and broad hardware compatibility have not been established.
 
 ## Implemented in the source
 
@@ -53,7 +53,7 @@ Real-device playback, multiple-display behaviour and sleep/wake recovery still r
 
 ## Source and licensing
 
-This repository is public for inspection. An open-source licence has not yet been established; public visibility alone does not grant reuse or redistribution rights.
+LidLoop is released under the [MIT License](LICENSE). You may use, modify and redistribute the software, including commercially, subject to preserving the copyright and licence notices. No warranty is provided.
 
 ## Project structure
 
