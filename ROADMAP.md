@@ -3,7 +3,7 @@
 These are planned improvements, not delivered features or fixed deadlines.
 
 ## 1. Establish a dependable baseline
-- Clarify source rights and publish an appropriate licence.
+- [x] Publish the MIT licence.
 - Verify automated macOS builds and collect real-device smoke tests.
 - Document compatibility, known limitations and installation troubleshooting.
 
