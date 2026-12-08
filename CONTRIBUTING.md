@@ -22,4 +22,4 @@ Run `bash -n "Build and Open.command"` and `plutil -lint Info.plist`. Follow [th
 
 ## Source rights
 
-The repository contains recovered application source. An open-source licence has not yet been established. Please do not submit third-party code or redistribute the source until its licensing status is clarified. Issues and feedback are welcome in the meantime.
+LidLoop is licensed under the [MIT License](LICENSE). By submitting a contribution, you agree to license your contribution under the same terms. Submit only code you have the right to contribute and preserve required third-party notices.
