@@ -1,0 +1,35 @@
+name: macOS build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate build inputs
+        run: |
+          bash -n "Build and Open.command"
+          plutil -lint Info.plist
+      - name: Compile and sign locally
+        run: bash "Build and Open.command" --build-only
+      - name: Verify and archive app
+        run: |
+          codesign --verify --strict LidLoop.app
+          test -x LidLoop.app/Contents/MacOS/LidLoop
+          ditto -c -k --keepParent LidLoop.app LidLoop-ci.zip
+      - name: Retain build for testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: LidLoop-macOS-ci
+          path: LidLoop-ci.zip
+          if-no-files-found: error
+          retention-days: 14
