@@ -27,4 +27,4 @@ Test on Apple silicon and Intel if available. Compare at least two resolutions a
 
 ## Release gate
 
-Require a successful build, recorded manual smoke tests, a confirmed source licence, release notes and a known-issues list before presenting an app as a tested public release. Ad-hoc signing is not Developer ID signing or notarisation.
+Require a successful build, recorded manual smoke tests, the MIT licence notice, release notes and a known-issues list before presenting an app as a tested public release. Ad-hoc signing is not Developer ID signing or notarisation.
