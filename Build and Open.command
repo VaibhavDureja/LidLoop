@@ -2,6 +2,14 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 
+build_only=false
+if [[ "${1:-}" == "--build-only" ]]; then
+    build_only=true
+elif [[ $# -ne 0 ]]; then
+    echo "Usage: bash \"Build and Open.command\" [--build-only]" >&2
+    exit 2
+fi
+
 if [[ "$(uname -s)" != Darwin ]]; then
     echo 'LidLoop requires macOS 13 or later.'
     exit 1
@@ -37,4 +45,6 @@ xcrun --sdk macosx swiftc -parse-as-library -swift-version 5 -O -sdk "$sdk" \
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
 ditto "$app" "$PWD/LidLoop.app"
-open "$PWD/LidLoop.app"
+if [[ "$build_only" == false ]]; then
+    open "$PWD/LidLoop.app"
+fi
